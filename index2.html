@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Anniversary — Kita Berdua</title>
+  <meta name="description" content="Situs anniversary romantis, elegan, dan cinematic untuk pasangan tersayang." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1024; /* malam */
+      --bg2:#2b2250; /* ungu gelap */
+      --glass: rgba(255,255,255,.08);
+      --glass-border: rgba(255,255,255,.22);
+      --text:#f5f6fb;
+      --muted:#cfd2ff;
+      --accent:#ff7bbf; /* pink lembut */
+      --gold:#ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a1840 0%, var(--bg1) 40%), linear-gradient(180deg, var(--bg1), var(--bg2) 70%);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Navbar */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background:linear-gradient(to right, rgba(13,13,33,.65), rgba(35,24,70,.45)); border-bottom:1px solid var(--glass-border)}
+    .nav-inner{max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 18px}
+    .brand{font-family:'Playfair Display',serif; font-weight:700; letter-spacing:.5px}
+    .dots{width:8px; height:8px; background:var(--gold); border-radius:50%; display:inline-block; margin-left:8px; box-shadow:0 0 10px var(--gold)}
+    .menu{display:flex; gap:16px; align-items:center}
+    .menu a{padding:10px 12px; border-radius:999px; font-size:14px; opacity:.9}
+    .menu a:hover{background:var(--glass); opacity:1}
+    .cta{background:linear-gradient(45deg, var(--accent), #ff9f9f); border:0; color:#101022; font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 6px 20px rgba(255,123,191,.35); cursor:pointer}
+
+    /* Hero */
+    .hero{position:relative; min-height:92vh; display:grid; place-items:center;}
+    #stars{position:absolute; inset:0; z-index:0}
+    .hero-inner{position:relative; z-index:1; text-align:center; padding:20vh 20px 10vh}
+    .eyebrow{letter-spacing:4px; text-transform:uppercase; font-size:12px; color:var(--muted); opacity:.9}
+    .h1{font-family:'Playfair Display',serif; font-size:clamp(34px, 5vw, 64px); line-height:1.1; margin:10px auto; max-width:900px}
+    .subtitle{font-size:clamp(16px, 2.6vw, 20px); color:#e8e9ff; opacity:.92; margin:0 auto 24px; max-width:700px}
+    .glass{
+      background:var(--glass); border:1px solid var(--glass-border); border-radius:22px; box-shadow:var(--shadow);
+    }
+    .hero-cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+    .btn{padding:12px 18px; border-radius:14px; border:1px solid var(--glass-border); background:rgba(255,255,255,.06); color:var(--text); font-weight:600; cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{border:0; background:linear-gradient(45deg, var(--accent), #ff9f9f)}
+
+    /* Sections */
+    section{padding:80px 18px}
+    .container{max-width:1100px; margin:auto}
+    .section-title{font-family:'Playfair Display',serif; font-size:clamp(26px,4vw,40px); margin:0 0 18px}
+    .section-desc{color:var(--muted); margin:0 0 30px}
+
+    /* Timeline */
+    .timeline{display:grid; grid-template-columns:1fr; gap:16px}
+    @media(min-width:800px){.timeline{grid-template-columns:repeat(6,1fr)}}
+    .t-card{grid-column:span 2; padding:18px; position:relative}
+    .t-card:nth-child(2n){grid-column:span 3}
+    .t-card .date{font-size:12px; letter-spacing:1px; color:#dcdfff; opacity:.85}
+    .t-card h3{margin:6px 0 6px; font-size:20px}
+    .t-card p{margin:0; color:#e9e9ff}
+    .reveal{opacity:0; transform: translateY(12px); transition:.6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Gallery */
+    .gallery{position:relative}
+    .carousel{display:grid; grid-template-columns:100%; place-items:center}
+    .slide{display:none}
+    .slide.active{display:block}
+    .carousel img{width:100%; max-height:420px; object-fit:cover; border-radius:18px; border:1px solid var(--glass-border); box-shadow:var(--shadow)}
+    .controls{margin-top:12px; display:flex; gap:10px; justify-content:center}
+    .control{border:1px solid var(--glass-border); background:rgba(255,255,255,.06); padding:10px 14px; border-radius:12px; cursor:pointer}
+
+    /* Letter */
+    .letter{padding:22px; line-height:1.9}
+    .letter p{margin:0 0 14px}
+    .signature{margin-top:16px; font-family:'Playfair Display',serif; font-size:22px; color:var(--gold)}
+    .type{border-right:2px solid var(--accent); white-space:pre-wrap; overflow:hidden}
+
+    /* Reasons */
+    .reasons{display:grid; grid-template-columns:1fr; gap:14px}
+    @media(min-width:720px){.reasons{grid-template-columns:repeat(3,1fr)}}
+    .reason{position:relative; padding:18px}
+    .reason:hover .heart{transform:scale(1.1)}
+    .heart{position:absolute; right:14px; top:14px; transition:.2s; opacity:.9}
+
+    /* Special */
+    .count-wrap{display:flex; flex-wrap:wrap; gap:12px}
+    .count{flex:1 1 120px; text-align:center; padding:18px}
+    .count .num{font-size:32px; font-weight:700}
+    .petals{position:relative; overflow:hidden; border-radius:18px}
+    .petal{position:absolute; top:-10vh; width:16px; height:10px; background:linear-gradient(180deg, #ffd1e6, #ff87b5); border-radius:16px 16px 16px 16px / 12px 12px 4px 4px; opacity:.8; animation: fall linear infinite}
+    @keyframes fall{to{transform:translateY(120vh) rotate(200deg)}}
+
+    /* Footer */
+    footer{padding:30px 18px 60px; text-align:center; color:#d6d8ff; opacity:.9}
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav glass" role="navigation">
+    <div class="nav-inner">
+      <div class="brand">Kita Berdua <span class="dots" aria-hidden="true"></span></div>
+      <div class="menu">
+        <a href="#home">Beranda</a>
+        <a href="#story">Cerita</a>
+        <a href="#gallery">Kenangan</a>
+        <a href="#letter">Surat</a>
+        <a href="#reasons">Alasan</a>
+        <a href="#special">Spesial</a>
+        <button class="cta" onclick="document.getElementById('special').scrollIntoView({behavior:'smooth'})">31 Agustus</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="glass" style="display:inline-block; padding:6px 12px; margin-bottom:14px"><span class="eyebrow">Sejak 31 Agustus</span></div>
+      <h1 class="h1">Happy Anniversary, <span id="couple-name">Sayang</span> ✨</h1>
+      <p class="subtitle type" id="typewriter" aria-live="polite"></p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#story">Lihat Cerita Kita</a>
+        <a class="btn" href="#gallery">Galeri Kenangan</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STORY / TIMELINE -->
+  <section id="story">
+    <div class="container">
+      <h2 class="section-title">Cerita Kita</h2>
+      <p class="section-desc">Beberapa momen yang membuatku jatuh cinta berkali-kali.</p>
+      <div class="timeline">
+        <article class="t-card glass reveal">
+          <div class="date">Pertemuan Pertama Mei 2024</div>
+          <h3>Tatapan Pertama</h3>
+          <p>Kamu datang seperti lagu favorit yang tak pernah bosan kudengar.</p>
+        </article>
+        <article class="t-card glass reveal">
+          <div class="date">Pertama Kali kenal</div>
+          <h3>Pas ancak kita sebelahan cui hahahaha</h3>
+          <p>Pas itu juga hatiku langsung jatuh cinta untuk yang kedua kali nya</p>
+        </article>
+        <article class="t-card glass reveal">
+          <div class="date">31 Agustus</div>
+          <h3>aku si gatau pasti ya kapan resmi nya, karna aku jga gaada nembak km langsung hehe</h3>
+          <p>yah... semoga sampai selamanya betah la sama aku walaupun banyak kurang nya, still love u</p>
+        </article>
+        <article class="t-card glass reveal">
+          <div class="date">Hari Ini</div>
+          <h3>Masih Kamu sih gaada yang lain</h3>
+          <p>Setiap hari, alasanku untuk sayang dan jatuh cinta sama km selalu bertambah.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container gallery">
+      <h2 class="section-title">Galeri Kenangan</h2>
+      <p class="section-desc">Kumpulan foto-foto kecil yang menyimpan cerita besar.</p>
+
+      <div class="carousel">
+        <!-- Ganti src gambar dengan foto kalian -->
+        <figure class="slide active">
+          <img alt="Kita berdua tersenyum" src="WhatsApp Image 2025-05-29 at 17.46.16_7aa2d92f.jpg"/>
+          <figcaption style="text-align:center; margin-top:8px; color:var(--muted)">Bukan foto pertama tapi yang ini aku ngerasa dalem bgt</figcaption>
+        </figure>
+        <figure class="slide">
+          <img alt="Bunga dan tangan berpegangan" src="WhatsApp Image 2025-05-29 at 17.46.39_a4b72085.jpg"/>
+          <figcaption style="text-align:center; margin-top:8px; color:var(--muted)">pertemuan kedua yang sangat romantis bby lopyouu so muchhh sayangggg</figcaption>
+        </figure>
+        <figure class="slide">
+          <img alt="Senja di pantai" src="WhatsApp Image 2025-05-29 at 17.46.57_fb10e52a.jpg"/>
+          <figcaption style="text-align:center; margin-top:8px; color:var(--muted)">asal pilih foto but, kamu selalu cantiii sayanggggg</figcaption>
+        </figure>
+      </div>
+      <div class="controls">
+        <button class="control" id="prev">◄ Sebelumnya</button>
+        <button class="control" id="next">Berikutnya ►</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="container">
+      <h2 class="section-title">Surat Untukmu</h2>
+      <div class="glass letter">
+        <div id="letterContent" class="type" aria-live="polite"></div>
+        <div class="signature">— Aku gatau harus ngomong gmna, makasih udah stay sama ku aku harap kamu terus bertahan sama ku yaaaa. aku harap perjalanan kita bisa selamanya bersama</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section id="reasons">
+    <div class="container">
+      <h2 class="section-title">10 Alasan Aku Cinta Kamu</h2>
+      <p class="section-desc">Sebenarnya ada lebih dari itu. Tapi mari mulai dari sepuluh ini.</p>
+      <div class="reasons">
+        <!-- Ubah teks sesuai versi kamu -->
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg> 
+          Kamu adalah tenang setelah hari yang bising.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu bikin aku ingin jadi versi terbaikku.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu hafal caraku diam dan tertawa.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu sabar dengan semua versiku.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu selalu pulang — ke aku.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu lucu tanpa usaha, dan itu bahaya.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu percaya padaku saat aku ragu.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu teman, rumah, juga tujuan.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Kamu bikin rumah sederhana terasa megah.</div>
+        <div class="glass reason"><svg class="heart" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.716-4.432-9.428-7.143C-0.142 11.57.6 7.2 4.286 6.514 6.515 6.1 8.057 7.2 9 8.571 9.943 7.2 11.486 6.1 13.714 6.514 17.4 7.2 18.142 11.57 15.43 13.857 12.716 16.568 12 21 12 21z"/></svg>
+          Karena kamu — selalu kamu.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL / COUNTDOWN 31 AUG -->
+  <section id="special">
+    <div class="container">
+      <h2 class="section-title">31 Agustus — Hari Kita</h2>
+      <p class="section-desc">Hitung mundur menuju perayaan berikutnya. Sampai jumpa di tanggal yang selalu kita tunggu.</p>
+      <div class="count-wrap">
+        <div class="glass count"><div class="num" id="days">0</div><div>Hari</div></div>
+        <div class="glass count"><div class="num" id="hours">0</div><div>Jam</div></div>
+        <div class="glass count"><div class="num" id="minutes">0</div><div>Menit</div></div>
+        <div class="glass count"><div class="num" id="seconds">0</div><div>Detik</div></div>
+      </div>
+      <div class="glass petals" id="petals" style="margin-top:18px; padding:18px">
+        <p style="margin:0; color:var(--muted)">Setiap detik yang jatuh, seperti kelopak yang mengingatkan: kita punya janji yang manis.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="opacity:.9">Dibuat dengan cinta • <span style="color:var(--gold)">31 Agustus</span></div>
+    </div>
+  </footer>
+
+  <script>
+    /*********************
+     * 1) EDIT DI SINI  *
+     *********************/
+    const COUPLE_NAME = 'Sayangku'; // <— ganti jadi nama panggilan pasanganmu
+    const ANNIV_MONTH = 7; // 0=Jan, ... , 7=Ags. Jadi 7 untuk Agustus
+    const ANNIV_DAY = 31; // tanggal anniversary
+
+    // Teks typewriter hero
+    const HERO_LINES = [
+      'Terima kasih sudah jadi rumah paling hangat untuk pulang.\n',
+      'Untuk tawa yang sama lucunya, untuk air mata yang sama berharganya.\n',
+      'Hari ini dan seterusnya — selalu kamu.'
+    ];
+
+    // Isi surat (boleh multi-baris)
+    const LETTER_TEXT = `
+    Sayang,
+
+    Selamat anniversary. Aku tidak pernah kehabisan alasan untuk bersyukur, karena semesta menghadirkanmu tepat waktu — saat aku butuh teman, tempat pulang, dan mimpi yang bisa kuraih bareng-bareng.
+
+    Terima kasih sudah memilihku setiap hari. Aku pun akan selalu memilihmu — di hari baik, juga hari yang butuh lebih banyak pelukan.
+
+    Mari kita terus tumbuh, tanpa lupa saling genggam. Aku mencintaimu. Hari ini, besok, dan nanti.
+    `;
+
+    /*********************
+     * 2) ANIMASI BINTANG *
+     *********************/
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; buildStars(); }
+    function buildStars(){
+      const count = Math.min(200, Math.floor((innerWidth*innerHeight)/8000));
+      stars = Array.from({length: count}, ()=>({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.2+0.2,
+        a: Math.random()*0.5+0.5,
+        s: Math.random()*0.6+0.2
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,canvas.width, canvas.height);
+      for(const st of stars){
+        ctx.globalAlpha = st.a;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fillStyle = '#fff'; ctx.fill();
+        st.a += (Math.random()-.5)*0.03; st.a = Math.max(0.1, Math.min(1, st.a));
+        st.y += st.s*0.15; if(st.y > canvas.height) st.y = -2;
+      }
+      requestAnimationFrame(draw);
+    }
+    addEventListener('resize', resize); resize(); draw();
+
+    /*********************
+     * 3) TYPEWRITER HERO *
+     *********************/
+    const coupleEl = document.getElementById('couple-name');
+    coupleEl.textContent = COUPLE_NAME;
+    const typeEl = document.getElementById('typewriter');
+    let line=0, char=0; let buffer="";
+    function typeHero(){
+      if(line < HERO_LINES.length){
+        const current = HERO_LINES[line];
+        buffer += current[char] || '';
+        typeEl.textContent = buffer;
+        char++;
+        if(char > current.length){ line++; char=0; }
+        setTimeout(typeHero, 22);
+      }
+    }
+    typeHero();
+
+    /*********************
+     * 4) TIMELINE REVEAL *
+     *********************/
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{threshold: .2});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    /*********************
+     * 5) GALLERY SLIDER  *
+     *********************/
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx=0; 
+    function show(i){ slides.forEach((s,k)=>s.classList.toggle('active', k===i)); }
+    document.getElementById('prev').addEventListener('click',()=>{ idx=(idx-1+slides.length)%slides.length; show(idx); });
+    document.getElementById('next').addEventListener('click',()=>{ idx=(idx+1)%slides.length; show(idx); });
+
+    /*********************
+     * 6) SURAT TYPEWRITE *
+     *********************/
+    const letterEl = document.getElementById('letterContent');
+    let lidx=0;
+    (function typeLetter(){
+      if(lidx <= LETTER_TEXT.length){
+        letterEl.textContent = LETTER_TEXT.slice(0, lidx++);
+        setTimeout(typeLetter, 10);
+      }
+    })();
+
+    /*********************
+     * 7) COUNTDOWN 31/8  *
+     *********************/
+    function nextAnniv(){
+      const now = new Date();
+      const year = (now.getMonth() > ANNIV_MONTH || (now.getMonth()===ANNIV_MONTH && now.getDate()>ANNIV_DAY)) ? now.getFullYear()+1 : now.getFullYear();
+      return new Date(year, ANNIV_MONTH, ANNIV_DAY, 0, 0, 0);
+    }
+    const dEl = document.getElementById('days');
+    const hEl = document.getElementById('hours');
+    const mEl = document.getElementById('minutes');
+    const sEl = document.getElementById('seconds');
+    function tick(){
+      const target = nextAnniv();
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff/86400000);
+      const h = Math.floor((diff%86400000)/3600000);
+      const m = Math.floor((diff%3600000)/60000);
+      const s = Math.floor((diff%60000)/1000);
+      dEl.textContent = d; hEl.textContent = h; mEl.textContent = m; sEl.textContent = s;
+    }
+    tick(); setInterval(tick, 1000);
+
+    /*********************
+     * 8) KELopak JATUH   *
+     *********************/
+    const petalsWrap = document.getElementById('petals');
+    function spawnPetals(){
+      const count = 18;
+      for(let i=0;i<count;i++){
+        const span = document.createElement('span');
+        span.className='petal';
+        span.style.left = Math.random()*100+'%';
+        span.style.animationDuration = (7+Math.random()*8)+'s';
+        span.style.animationDelay = (Math.random()*6)+'s';
+        petalsWrap.appendChild(span);
+      }
+    }
+    spawnPetals();
+
+    /*********************
+     * 9) SMOOTH SCROLL   *
+     *********************/
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+      })
+    })
+  </script>
+
+  <!--
+    Cara Pakai Cepat:
+    1) Ganti COUPLE_NAME, ANNIV_DAY/MONTH, HERO_LINES, dan LETTER_TEXT di script atas.
+    2) Ganti gambar di bagian #gallery.
+    3) Simpan file ini sebagai anniversary.html dan kirim ke pasanganmu. 
+       (Bisa diunggah ke Netlify, Vercel, GitHub Pages, atau langsung kirim file.)
+  -->
+</body>
+</html>
